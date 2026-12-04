@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  role: string;
+  image: string;
+}
+
+const { title, role, image } = Astro.props;
+---
+
+<div
+  class="flex w-full flex-col justify-center rounded-xl bg-[#111] bg-cover bg-center px-4 shadow-lg md:flex-row"
+  style={`background-image: url('${image}')`}
+>
+  <div class="flex w-full flex-col items-center justify-center p-11 text-zinc-200">
+    <h3 class="mb-0 pb-2 text-center font-heading text-2xl font-bold uppercase">{title}</h3>
+    <p class="mt-0 pb-2 text-center text-xl italic">{role}</p>
+    <div class="mt-2 h-[2px] w-8 bg-white md:mx-auto"></div>
+  </div>
+</div>

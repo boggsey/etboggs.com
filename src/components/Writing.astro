@@ -1,0 +1,42 @@
+---
+import { excerpt, type Post } from '@/lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section
+  id="writing"
+  class="flex min-h-[50vh] w-full flex-col items-center justify-center bg-zinc-200 py-8"
+>
+  <div class="flex w-5/6 flex-col items-stretch justify-start md:w-3/4 md:flex-row">
+    <div class="w-full text-left md:w-1/5">
+      <h2 class="mt-0 text-center font-bold uppercase">Writing</h2>
+    </div>
+    <div class="w-full px-8 text-xl leading-normal md:w-2/3">
+      {
+        posts.map((post) => (
+          <article class="mb-8">
+            <a class="text-black no-underline" href={`/posts/${post.id}/`}>
+              <h3 class="mt-0 leading-loose font-bold">{post.data.title}</h3>
+            </a>
+            <p>{excerpt(post)}</p>
+            <a class="text-black underline" href={`/posts/${post.id}/`}>
+              Read more
+            </a>
+          </article>
+        ))
+      }
+      {
+        posts.length > 0 && (
+          <a class="font-bold text-black" href="/posts/">
+            All posts →
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,69 +1,34 @@
-# Astro Boilerplate with TypeScript and Tailwind CSS [![Twitter](https://img.shields.io/twitter/url/https/twitter.com/cloudposse.svg?style=social&label=Follow%20%40Ixartz)](https://twitter.com/ixartz)
+# etboggs.com
 
-🚀 Astro Boilerplate is starter code for your blog or portfolio based on Astro
-with Tailwind CSS 3.0. ⚡️ Made with Astro, TypeScript, ESLint, Prettier,
-Tailwind CSS.
+Personal site. Astro 7 + Tailwind CSS 4, deployed on Netlify.
 
-Clone this project and use it to create your own Astro blog. You can check the
-[Astro templates demo](https://creativedesignsguru.com/demo/astro-boilerplate/).
+## Develop
 
-## Features
+```sh
+nvm use        # Node 22
+npm install
+npm run dev    # http://localhost:4321
+npm run build  # type-check + build to dist/
+```
 
-A complete Blog feature:
+## Layout
 
-- 🎈 Syntax Highlighting
-- 🤖 SEO friendly with sitemap.xml and robots.txt
-- ⚙️ RSS feed
-- 📖 Pagination
-- 🌈 Include a dark blog theme
-- ⬇️ Markdown
-- 📦 Image lazy loading
-- 💎 Responsive design
+- `src/components/` homepage sections (Hero, Work, Writing, Header, Footer)
+- `src/content/posts/` Markdown posts; frontmatter schema in `src/content.config.ts`
+- `src/site.config.ts` site title, description, email
+- `src/styles/global.css` Tailwind entry and theme (fonts)
+- `public/` static files served as-is
 
-Developer experience first:
+## Writing a post
 
-- 🔥 Astro
-- 🎨 Tailwind CSS with aspect ratio and typography plugin
-- 🎉 TypeScript
-- ✏️ ESLint compatible with .astro files
-- 🛠 Prettier compatible with .astro files
-- 🦊 Husky
-- 🚫 lint-staged
-- 🔧 One-click deploy on Netlify (or, manual if you prefer)
+Add `src/content/posts/my-slug.md`:
 
-ESLint with:
-
-- Airbnb styled guide
-- TypeScript compatible
-- Astro compatible
-- Automatically remove unused imports
-- Import sorting
-- Tailwind CSS plugin
-
-### Requirements
-
-- Node.js and npm
-
-### Deploy to Netlify
-
-Clone this repository on own GitHub account and deploy to Netlify:
-
-[![Netlify Deploy button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/ixartz/Astro-boilerplate)
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command           | Action                                       |
-|:----------------  |:-------------------------------------------- |
-| `npm install`     | Installs dependencies                        |
-| `npm run dev`     | Starts local dev server at `localhost:3000`  |
-| `npm run build`   | Build your production site to `./dist/`      |
-| `npm run preview` | Preview your build locally, before deploying |
-| `npm run clean`   | Remove `./dist` folder                       |
-| `npm run lint`    | Run ESLint and report styling error          |
-
-## Previous Tech this blog was based on
-- Gatsby
-- Vue
-- Jekyll
+```md
+---
+title: My post
+pubDate: 2026-12-04
+description: Optional summary (otherwise text before <!-- end --> or the first paragraph)
+tags: [engineering]
+draft: false
+---
+```

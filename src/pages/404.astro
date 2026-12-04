@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/site.config';
+---
+
+<Base title={`Not found - ${site.title}`}>
+  <section class="flex min-h-[50vh] flex-col items-center justify-center bg-zinc-200 py-16">
+    <h1 class="font-heading text-4xl font-bold uppercase text-[#2a2c39]">Page not found</h1>
+    <a class="mt-4 text-xl underline" href="/">Back home</a>
+  </section>
+</Base>

@@ -1,25 +1,15 @@
 ---
-import type { IFrontmatter } from 'astro-boilerplate-components';
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/Hero.astro';
+import Work from '@/components/Work.astro';
+import Writing from '@/components/Writing.astro';
+import { getPosts } from '@/lib/posts';
 
-import { Header } from '@/partials/Header';
-import { Hero } from '@/partials/Hero';
-import { About } from '@/partials/About';
-import { Work } from '@/partials/Work';
-import { Writing } from '@/partials/Writing';
-import Base from '@/templates/Base.astro';
-import { AppConfig } from '@/utils/AppConfig';
-import { sortByDate } from '@/utils/Posts';
-
-const allPosts = await Astro.glob<IFrontmatter>('./posts/*.md');
-const sortedPosts = sortByDate(allPosts);
-const lastThreePosts = sortedPosts.slice(0, 3);
-
-const { title } = AppConfig;
-const { description } = AppConfig;
+const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Base head={{ title, description }}>
+<Base>
   <Hero />
   <Work />
-  <Writing postList={lastThreePosts} />
+  <Writing posts={posts} />
 </Base>
