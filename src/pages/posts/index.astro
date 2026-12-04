@@ -10,6 +10,7 @@ const posts = await getPosts();
   <section class="min-h-[50vh] bg-zinc-200 py-16">
     <div class="mx-auto w-5/6 md:w-3/4 lg:w-1/2">
       <h1 class="mb-10 font-heading text-4xl font-bold uppercase text-[#2a2c39]">Writing</h1>
+      {posts.length === 0 && <p class="text-xl">Nothing here yet.</p>}
       {
         posts.map((post) => (
           <article class="mb-10">

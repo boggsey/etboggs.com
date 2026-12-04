@@ -3,6 +3,7 @@ title: Things to consider before starting a nonprofit
 pubDate: 2018-11-02
 tags:
   - nonprofit
+draft: true
 ---
 
 I’ve been running A Voice for the Innocent for about 6 years at the time of publishing this article. During that time, I’ve had lots of people ask me how to start a nonprofit. Honestly, when I started I knew nothing about nonprofits. However, there were a few core questions, attitudes and realizations that we had in the beginning that helped us push through the hurdles and last as long as we have.

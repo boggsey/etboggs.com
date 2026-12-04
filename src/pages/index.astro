@@ -11,5 +11,5 @@ const posts = (await getPosts()).slice(0, 3);
 <Base>
   <Hero />
   <Work />
-  <Writing posts={posts} />
+  {posts.length > 0 && <Writing posts={posts} />}
 </Base>
