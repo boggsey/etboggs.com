@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etboggs.com/sitemap-index.xml

@@ -1,0 +1,16 @@
+---
+import { getPosts } from '@/lib/posts';
+
+const hasPosts = (await getPosts()).length > 0;
+---
+
+<nav class="w-full bg-zinc-300 py-6">
+  <header class="container mx-auto flex flex-row items-center justify-between text-black">
+    <a href="/" class="text-xl">Eric Boggs</a>
+    <div>
+      <a href="/#work" class="px-2 text-xl font-bold">About Me</a>
+      {hasPosts && <a href="/#writing" class="px-2 text-xl font-bold">Writing</a>}
+      <a href="#contact" class="px-2 text-xl font-bold">Contact</a>
+    </div>
+  </header>
+</nav>

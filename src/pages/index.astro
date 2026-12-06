@@ -1,0 +1,15 @@
+---
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/Hero.astro';
+import Work from '@/components/Work.astro';
+import Writing from '@/components/Writing.astro';
+import { getPosts } from '@/lib/posts';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base>
+  <Hero />
+  <Work />
+  {posts.length > 0 && <Writing posts={posts} />}
+</Base>
